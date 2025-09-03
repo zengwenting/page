@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/common.css">
+    <style>
+        .header-img-container, .footer-img-container {
+            width: 100%;
+            height: auto;
+            background-size: cover;
+            background-position: center;
+        }
+        .header-img-container img, .footer-img-container img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        .video-container {
+            width: 100%;
+            max-width: 1200px; 
+            margin: 15px auto; 
+        }
+        #introduction {
+            width: 100%;
+            border: none;
+            border-radius: 8px; 
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="images/图标.png" style="height: 50px;margin-right: 40px;float: right;">
+        <a href="writer.html">
+            <div class="bottom">
+                <h3>作者</h3>
+            </div>
+        </a>
+        <a href="story.html">
+            <div class="bottom" style="color: #ffd700;">
+                <h3>篇章</h3>
+            </div>
+        </a>
+        <a href="character.html">
+            <div class="bottom">
+                <h3>人物</h3>
+            </div>
+        </a>
+        <a href="index.html">
+            <div class="bottom">
+                <h3>首页</h3>
+            </div>
+        </a>
+    </div>
+    <div class="total">
+        <div class="left"></div>
+        <div class="mid">
+            <div class="header-img-container" style="background: url(images/页首.png);">
+                <img src="images/页首.png" alt="页首图">
+            </div>
+            <div class="video-container">
+                <video id="introduction" controls>
+                    <source src="images/812090540-1-208.mp4" type="video/mp4">
+                    您的浏览器不支持视频播放，请更新浏览器后重试。
+                </video>
+            </div>
+            <div class="footer-img-container" style="background: url(images/页脚.png);">
+                <img src="images/页脚.png" alt="页脚图">
+            </div>
+        </div>
+        <div class="right"></div>
+    </div>
+    <div class="feeter">
+        <h3 style="color: whitesmoke;line-height: 50px;">@ 海贼王-One Piece</h3>
+    </div>   
+
+    <script>
+        const video = document.getElementById('introduction');
+        video.addEventListener('click', function() {
+            if (video.paused) {
+                video.play();
+            } else {
+                video.pause();
+            }
+        });
+    </script>
+</body>
+</html>

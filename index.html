@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>海贼王主题网页</title>
+    <link rel="stylesheet" href="css/common.css">
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+        const carouselWrapper = document.querySelector('.carousel-wrapper');
+        const carouselImgs = document.querySelectorAll('.carousel-img');
+        const prevBtn = document.querySelector('.prev-btn');
+        const nextBtn = document.querySelector('.next-btn');
+        
+        const imgCount = carouselImgs.length;
+        let currentIndex = 0;
+        let autoPlayTimer;
+
+        //切换到指定索引的图片
+        function switchToIndex(index) {
+            if (index < 0) currentIndex = imgCount - 1;
+            else if (index >= imgCount) currentIndex = 0;
+            else currentIndex = index;
+            const slideDistance = -currentIndex * carouselWrapper.offsetWidth;
+            carouselWrapper.style.transform = `translateX(${slideDistance}px)`;
+        }
+
+        //下一张图片
+        function goToNext() {
+            switchToIndex(currentIndex + 1);
+        }
+
+        //上一张图片
+        function goToPrev() {
+            switchToIndex(currentIndex - 1);
+        }
+
+        //自动轮播
+        function startAutoPlay() {
+            autoPlayTimer = setInterval(goToNext, 5000);
+        }
+
+        //停止自动轮播
+        function stopAutoPlay() {
+            clearInterval(autoPlayTimer);
+        }
+
+        nextBtn.addEventListener('click', function () {
+            goToNext();
+            stopAutoPlay(); 
+            startAutoPlay();
+        });
+
+        prevBtn.addEventListener('click', function () {
+            goToPrev();
+            stopAutoPlay();
+            startAutoPlay();
+        });
+
+        const carousel = document.querySelector('.carousel');
+        carousel.addEventListener('mouseenter', stopAutoPlay);
+        carousel.addEventListener('mouseleave', startAutoPlay);
+        startAutoPlay();
+        switchToIndex(0);
+        });
+    </script>
+    <style type="text/css">
+        .picture{
+            height: 286px;
+            width: 524px;
+        }
+        .use{
+            display: inline-block;
+            height: 150px;
+            width: 100%;
+        }
+        .user{
+            text-align: center;
+            color:white;
+            height: 100%;
+            float: left;
+            width: 25%;
+            position: relative;
+        }
+        .inuser{
+            background-color: rgb(44, 184, 230);
+            text-align: center;
+            height: 76%;
+            width: 48%;
+            margin: auto auto;
+            position: absolute;
+            margin-top: 6%;
+            margin-left: 26%;
+        }
+        .carousel {
+            position: relative;
+            width: 100%;
+            max-width:100%; 
+            height: 450px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        .carousel-wrapper {
+            display: flex; 
+            transition: transform 0.7s ease; 
+            height: 100%; 
+        }
+        .carousel-img {
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover;
+            flex: 0 0 auto; 
+        }
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%); 
+            width: 50px;
+            height: 50px;
+            background-color: rgba(0,0,0,0.5); 
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 10; 
+            transition: background-color 0.3s ease; 
+        }
+        .carousel-btn:hover {
+            background-color: rgba(0,0,0,0.8);
+        }
+        .prev-btn {
+            left: 20px;
+        }
+        .next-btn {
+            right: 20px;
+        }
+        @media (max-width: 768px) {
+            .carousel {
+                height: 280px; 
+            }
+            .carousel-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="images/图标.png" style="height: 50px;margin-right: 40px;float: right;margin-left: 30px;">
+        <a href="writer.html">
+            <div class="bottom">
+                <h3>作者</h3>
+            </div>
+        </a>
+        <a href="story.html">
+            <div class="bottom">
+                <h3>篇章</h3>
+            </div>
+        </a>
+        <a href="character.html">
+            <div class="bottom">
+                <h3>人物</h3>
+            </div>
+        </a>
+        <a href="index.html">
+            <div class="bottom" style="color: #ffd700;">
+                <h3>首页</h3>
+            </div>
+        </a>
+    </div>
+    <div class="total">
+        <div class="left">
+
+        </div>
+        <div class="mid">
+            <div class="carousel">
+                <div class="carousel-wrapper">
+                    <img src="images/1b.jpg" alt="海贼王图片1" class="carousel-img">
+                    <img src="images/1c.jpg" alt="海贼王图片3" class="carousel-img">
+                </div>
+                <button class="carousel-btn prev-btn">&lt;</button>
+                <button class="carousel-btn next-btn">&gt;</button>
+            </div>
+            <div class="use">
+                <a href="index.html">
+                    <div class="user">
+                        <div class="inuser">
+                            <img src="images/普罗米修斯.png" style="width: 70%;margin-top: 5px;">
+                            <p>首页</p>
+                        </div>
+                    </div>
+                </a>
+                <a href="character.html" target="_blank">
+                    <div class="user">
+                        <div class="inuser">
+                            <img src="images/电话虫.png" style="width: 70%;margin-top: 5px;">
+                            <p>人物图鉴</p>
+                        </div>
+                    </div>
+                </a>
+                <a href="story.html" target="_blank">
+                    <div class="user">
+                        <div class="inuser">
+                            <img src="images/恶魔果实.png" style="width: 70%;margin-top: 5px;">
+                            <p>篇章</p>
+                        </div>
+                    </div>
+                </a>
+                <a href="writer.html" target="_blank">
+                    <div class="user" >
+                        <div class="inuser">
+                            <img src="images/宙斯.png" style="width: 70%;margin-top: 5px;">
+                            <p>关于作者</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <hr style="width: 80%;color: aqua;">
+            <div style="margin-top: 50px;margin-bottom: 50px;">
+                <img src="images/首页.gif" class="picture">
+            </div>
+            <div style="height: 30px;display: flex;">
+                <div style="height:80%;width: 4px;background-color:rgb(44, 184, 230) ;float: left;margin-left: 10%;"></div>
+                <div>
+                    <h1>故事简介</h1>
+                </div>
+            </div>
+            <div style="width: 80%;border: 1px rgb(44, 184, 230) solid;margin-left: 10%;margin-bottom: 50px;">
+                <div style="margin: 20px;">
+                    <p style="line-height: 16px;">
+                        拥有财富、名声、权力，这世界上的一切的男人 “海贼王”哥尔·D·罗杰，在被行刑受死之前说了一句话，让全世界的人都涌向了大海。<br>
+                        “想要我的宝藏吗？如果想要的话，那就到海上去找吧，我全部都放在那里。”<br>世界开始迎接“大海贼时代”的来临。<br>
+                        时值“大海贼时代”，为了寻找传说中海贼王罗杰所留下的大秘宝“ONE PIECE”，无数海贼扬起旗帜，互相争斗。<br>
+                        有一个梦想成为海贼王的少年叫路飞，他因误食“恶魔果实”而成为了橡皮人，在获得超人能力的同时付出了一辈子无法游泳的代价。<br>
+                        十年后，路飞为实现与因救他而断臂的香克斯的约定而出海，他在旅途中不断寻找志同道合的伙伴，开始了以成为海贼王为目标的冒险旅程...
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="right">
+
+        </div>
+       
+    </div>
+    <div class="feeter">
+        <h3 style="color: whitesmoke;line-height: 50px;">@ 海贼王-One Piece</h3>
+    </div>
+</body>
+</html>
